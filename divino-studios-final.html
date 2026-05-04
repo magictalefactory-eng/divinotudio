@@ -1,0 +1,2052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Divino Studios — Premium Fabrics</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ── TOKENS ── */
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E2C578;
+  --gold-pale: #F5EDD6;
+  --gold-dark: #9A7830;
+  --ink: #1A1714;
+  --ink-mid: #3D3730;
+  --ink-soft: #6B6258;
+  --cream: #FAF7F2;
+  --cream-dark: #F0EBE0;
+  --white: #FFFFFF;
+  --border: rgba(201,168,76,0.18);
+  --border-strong: rgba(201,168,76,0.35);
+  --shadow: 0 2px 24px rgba(26,23,20,0.08);
+  --shadow-lg: 0 8px 48px rgba(26,23,20,0.14);
+  --radius: 4px;
+  --radius-lg: 10px;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --nav-h: 64px;
+  --trans: 0.22s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ── RESET ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); background: var(--cream); color: var(--ink); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; font-family: inherit; border: none; background: none; }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--cream-dark); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+
+/* ════════════════════════════════════
+   USER TYPE TOGGLE BAR
+════════════════════════════════════ */
+.user-toggle-bar {
+  background: var(--ink);
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  height: 40px;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  border-bottom: 1px solid rgba(201,168,76,0.25);
+}
+.user-toggle-bar .toggle-label {
+  font-size: 11px;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-right: 14px;
+}
+.toggle-pills {
+  display: flex;
+  background: rgba(255,255,255,0.07);
+  border-radius: 20px;
+  padding: 3px;
+  gap: 2px;
+}
+.toggle-pill {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.5);
+  padding: 4px 16px;
+  border-radius: 16px;
+  transition: var(--trans);
+  cursor: pointer;
+  letter-spacing: 0.04em;
+}
+.toggle-pill.active {
+  background: var(--gold);
+  color: var(--ink);
+}
+.toggle-right {
+  position: absolute;
+  right: 20px;
+  font-size: 11px;
+  color: rgba(255,255,255,0.35);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.toggle-right svg { opacity: 0.5; }
+
+/* ════════════════════════════════════
+   PROMO TICKER
+════════════════════════════════════ */
+.promo-ticker {
+  background: var(--gold-pale);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  height: 32px;
+  display: flex;
+  align-items: center;
+}
+.ticker-track {
+  display: flex;
+  gap: 0;
+  animation: ticker 28s linear infinite;
+  white-space: nowrap;
+}
+.ticker-track span {
+  font-size: 11.5px;
+  color: var(--gold-dark);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  padding-right: 60px;
+}
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ════════════════════════════════════
+   NAVBAR
+════════════════════════════════════ */
+.navbar {
+  height: var(--nav-h);
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 32px;
+  position: sticky;
+  top: 40px;
+  z-index: 150;
+  gap: 32px;
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.nav-logo-mark {
+  width: 36px;
+  height: 36px;
+  background: var(--ink);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nav-logo-mark svg { color: var(--gold); }
+.nav-logo-text .brand {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+}
+.nav-logo-text .tagline {
+  display: block;
+  font-size: 9.5px;
+  color: var(--gold-dark);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 4px;
+  margin-left: 12px;
+  flex: 1;
+}
+.nav-links a {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  padding: 6px 12px;
+  border-radius: var(--radius);
+  transition: var(--trans);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  letter-spacing: 0.01em;
+  position: relative;
+}
+.nav-links a:hover, .nav-links a.active {
+  color: var(--ink);
+  background: var(--cream);
+}
+.nav-links a.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 12px;
+  right: 12px;
+  height: 2px;
+  background: var(--gold);
+  border-radius: 2px;
+}
+.nav-links .badge-new {
+  font-size: 9px;
+  font-weight: 700;
+  background: var(--gold);
+  color: var(--ink);
+  padding: 1px 5px;
+  border-radius: 4px;
+  letter-spacing: 0.05em;
+}
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.nav-icon-btn {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius);
+  color: var(--ink-soft);
+  transition: var(--trans);
+  position: relative;
+}
+.nav-icon-btn:hover { background: var(--cream); color: var(--ink); }
+.nav-cart-count {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 16px;
+  height: 16px;
+  background: var(--gold);
+  color: var(--ink);
+  border-radius: 50%;
+  font-size: 9px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nav-wa-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--white);
+  background: #25D366;
+  padding: 7px 14px;
+  border-radius: 20px;
+  transition: var(--trans);
+}
+.nav-wa-btn:hover { background: #1ebe5d; }
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px;
+  border-radius: var(--radius);
+}
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background: var(--ink);
+  border-radius: 2px;
+  transition: var(--trans);
+}
+
+/* Wholesale / Retail mode visibility */
+body.mode-wholesale .retail-only { display: none !important; }
+body.mode-retail .wholesale-only { display: none !important; }
+
+/* ════════════════════════════════════
+   CATEGORY GRID  (above everything)
+════════════════════════════════════ */
+.category-section {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 20px 32px;
+}
+.category-section-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+.cat-section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.cat-section-header h2 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+.cat-section-header a {
+  font-size: 12px;
+  color: var(--gold-dark);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+}
+.cat-tile {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 3/4;
+  cursor: pointer;
+  transition: var(--trans);
+  border: 1.5px solid transparent;
+}
+.cat-tile:hover { border-color: var(--gold); transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.cat-tile.active { border-color: var(--gold); }
+.cat-tile-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.cat-tile:hover .cat-tile-bg { transform: scale(1.05); }
+.cat-tile-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(26,23,20,0.72) 0%, rgba(26,23,20,0.1) 50%, transparent 100%);
+}
+.cat-tile-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 12px 10px 10px;
+  text-align: center;
+}
+.cat-tile-name {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--white);
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+.cat-tile-count {
+  font-size: 10px;
+  color: var(--gold-light);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+/* ════════════════════════════════════
+   HERO
+════════════════════════════════════ */
+.hero {
+  position: relative;
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--ink);
+}
+.hero-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.35;
+}
+.hero-wash {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, rgba(26,23,20,0.92) 0%, rgba(26,23,20,0.5) 55%, transparent 100%);
+}
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 60px 32px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  width: 100%;
+}
+.hero-eyebrow {
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--gold);
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(38px, 4vw, 58px);
+  font-weight: 500;
+  color: var(--white);
+  line-height: 1.12;
+  letter-spacing: 0.01em;
+  margin-bottom: 20px;
+}
+.hero-title em {
+  color: var(--gold-light);
+  font-style: italic;
+}
+.hero-sub {
+  font-size: 15px;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.7;
+  max-width: 420px;
+  margin-bottom: 32px;
+}
+.hero-btns {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--gold);
+  padding: 12px 24px;
+  border-radius: 2px;
+  letter-spacing: 0.04em;
+  transition: var(--trans);
+}
+.btn-gold:hover { background: var(--gold-light); }
+.btn-outline-white {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--white);
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 12px 24px;
+  border-radius: 2px;
+  letter-spacing: 0.04em;
+  transition: var(--trans);
+}
+.btn-outline-white:hover { border-color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.05); }
+.hero-trust {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+.hero-trust-item {
+  font-size: 11.5px;
+  color: rgba(255,255,255,0.45);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.hero-trust-dot { color: var(--gold); font-size: 8px; opacity: 0.6; }
+
+/* Wholesale hero callout */
+.hero-wholesale-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(201,168,76,0.15);
+  border: 1px solid rgba(201,168,76,0.35);
+  color: var(--gold-light);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 20px;
+  margin-bottom: 18px;
+  letter-spacing: 0.04em;
+}
+
+/* ════════════════════════════════════
+   SECTION DIVIDER
+════════════════════════════════════ */
+.gold-divider {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  height: 1px;
+  margin: 0;
+  position: relative;
+}
+.gold-divider-line { flex: 1; height: 1px; background: var(--border); }
+.gold-divider-diamond {
+  width: 8px;
+  height: 8px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+/* ════════════════════════════════════
+   SHOP TOOLBAR
+════════════════════════════════════ */
+.shop-toolbar {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.shop-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.filter-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  background: var(--cream);
+  border: 1px solid var(--border);
+  padding: 7px 14px;
+  border-radius: 20px;
+  transition: var(--trans);
+}
+.filter-btn:hover, .filter-btn.active { background: var(--ink); color: var(--white); border-color: var(--ink); }
+.sort-select {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--ink-soft);
+  background: var(--cream);
+  border: 1px solid var(--border);
+  padding: 7px 14px;
+  border-radius: 20px;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  outline: none;
+}
+.shop-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.result-count {
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+/* Wholesale MOQ banner */
+.moq-banner {
+  background: linear-gradient(90deg, var(--gold-pale), rgba(245,237,214,0.4));
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--gold-dark);
+  font-weight: 500;
+  margin: 0 32px;
+}
+.moq-banner svg { flex-shrink: 0; color: var(--gold); }
+
+/* ════════════════════════════════════
+   PRODUCT GRID
+════════════════════════════════════ */
+.products-section {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px 32px 60px;
+}
+.products-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+.products-heading h2 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.products-heading .view-all {
+  font-size: 12.5px;
+  color: var(--gold-dark);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: var(--trans);
+}
+.products-heading .view-all:hover { color: var(--gold); }
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* ── PRODUCT CARD ── */
+.product-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: var(--trans);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.product-card:hover {
+  border-color: var(--gold);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-3px);
+}
+.product-card-img {
+  position: relative;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  background: var(--cream-dark);
+}
+.product-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.product-card:hover .product-card-img img { transform: scale(1.06); }
+.product-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border-radius: 3px;
+}
+.badge-sale { background: var(--gold); color: var(--ink); }
+.badge-new { background: var(--ink); color: var(--white); }
+.badge-hot { background: #C0392B; color: var(--white); }
+.moq-badge {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  font-size: 10px;
+  font-weight: 600;
+  background: rgba(26,23,20,0.85);
+  color: var(--gold-light);
+  padding: 4px 8px;
+  border-radius: 3px;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(4px);
+}
+.product-card-body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 6px;
+}
+.product-cat-chip {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--gold-dark);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.product-name {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+}
+.product-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 2px;
+}
+.price-retail {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.price-wholesale {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--gold-dark);
+}
+.price-label {
+  font-size: 10px;
+  color: var(--ink-soft);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.price-old {
+  font-size: 13px;
+  color: var(--ink-soft);
+  text-decoration: line-through;
+}
+.product-moq-line {
+  font-size: 11px;
+  color: var(--gold-dark);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.product-moq-line::before {
+  content: '';
+  display: block;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+.product-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+.product-tag {
+  font-size: 10px;
+  color: var(--ink-soft);
+  background: var(--cream);
+  border: 1px solid var(--border);
+  padding: 2px 7px;
+  border-radius: 10px;
+  letter-spacing: 0.02em;
+}
+.product-card-footer {
+  padding: 0 16px 16px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+.btn-atc {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--gold-pale);
+  border: 1px solid var(--border-strong);
+  padding: 9px 14px;
+  border-radius: 3px;
+  transition: var(--trans);
+  letter-spacing: 0.02em;
+}
+.btn-atc:hover { background: var(--gold); border-color: var(--gold); }
+.btn-wa-quick {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #25D366;
+  border-radius: 3px;
+  color: var(--white);
+  transition: var(--trans);
+  flex-shrink: 0;
+}
+.btn-wa-quick:hover { background: #1ebe5d; }
+
+/* ════════════════════════════════════
+   WHOLESALE SECTION
+════════════════════════════════════ */
+.wholesale-section {
+  background: var(--ink);
+  padding: 60px 32px;
+  position: relative;
+  overflow: hidden;
+}
+.wholesale-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 70% 50%, rgba(201,168,76,0.08) 0%, transparent 60%);
+}
+.wholesale-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+.ws-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  padding: 5px 12px 5px 5px;
+  background: rgba(201,168,76,0.1);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 20px;
+}
+.ws-badge-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+}
+.ws-title {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 500;
+  color: var(--white);
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  margin-bottom: 16px;
+}
+.ws-title em { color: var(--gold-light); font-style: italic; }
+.ws-body {
+  font-size: 14.5px;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.7;
+  margin-bottom: 32px;
+  max-width: 400px;
+}
+.ws-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 32px;
+}
+.ws-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.5;
+}
+.ws-feature-icon {
+  width: 28px;
+  height: 28px;
+  background: rgba(201,168,76,0.15);
+  border: 1px solid rgba(201,168,76,0.25);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--gold);
+}
+.ws-feature strong {
+  display: block;
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 500;
+}
+.ws-metrics {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.ws-metric-value {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 500;
+  color: var(--gold-light);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.ws-metric-label {
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.ws-metric-divider {
+  grid-column: 1 / -1;
+  height: 1px;
+  background: rgba(255,255,255,0.07);
+}
+
+/* ════════════════════════════════════
+   FOOTER
+════════════════════════════════════ */
+footer {
+  background: var(--ink);
+  color: rgba(255,255,255,0.5);
+  padding: 48px 32px 24px;
+  border-top: 1px solid rgba(201,168,76,0.15);
+}
+.footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+.footer-brand .brand-name {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--white);
+  margin-bottom: 8px;
+  letter-spacing: 0.02em;
+}
+.footer-brand p {
+  font-size: 13px;
+  line-height: 1.7;
+  max-width: 260px;
+  margin-bottom: 20px;
+}
+.footer-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--white);
+  background: #25D366;
+  padding: 10px 18px;
+  border-radius: 3px;
+  transition: var(--trans);
+}
+.footer-wa-btn:hover { background: #1ebe5d; }
+.footer-col h4 {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--white);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.footer-col ul li a {
+  font-size: 13px;
+  color: rgba(255,255,255,0.45);
+  transition: var(--trans);
+}
+.footer-col ul li a:hover { color: var(--gold-light); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.07);
+  padding-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+/* ════════════════════════════════════
+   MOBILE MENU OVERLAY
+════════════════════════════════════ */
+.mobile-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 300;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+.mobile-overlay.open { opacity: 1; pointer-events: all; }
+.mobile-menu-drawer {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 300px;
+  height: 100%;
+  background: var(--white);
+  z-index: 301;
+  overflow-y: auto;
+  transition: right 0.3s cubic-bezier(0.4,0,0.2,1);
+  display: flex;
+  flex-direction: column;
+}
+.mobile-menu-drawer.open { right: 0; }
+.mobile-menu-header {
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+.mobile-menu-close {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius);
+  color: var(--ink-soft);
+  font-size: 20px;
+  transition: var(--trans);
+}
+.mobile-menu-close:hover { background: var(--cream); }
+.mobile-menu-body { padding: 20px; flex: 1; }
+.mobile-toggle-pills {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  background: var(--cream);
+  padding: 4px;
+  border-radius: 20px;
+}
+.mobile-toggle-pill {
+  flex: 1;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px;
+  border-radius: 16px;
+  color: var(--ink-soft);
+  transition: var(--trans);
+  cursor: pointer;
+}
+.mobile-toggle-pill.active {
+  background: var(--ink);
+  color: var(--white);
+}
+.mobile-nav-section { margin-bottom: 24px; }
+.mobile-nav-section-title {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--gold-dark);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.mobile-cat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.mobile-cat-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--cream);
+  border: 1px solid var(--border);
+  padding: 10px;
+  border-radius: var(--radius);
+  transition: var(--trans);
+  text-align: center;
+}
+.mobile-cat-btn:hover { background: var(--gold-pale); border-color: var(--gold); }
+.mobile-nav-links { display: flex; flex-direction: column; gap: 2px; }
+.mobile-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+  transition: var(--trans);
+}
+.mobile-nav-link:hover { color: var(--gold-dark); }
+
+/* ════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════ */
+@media (max-width: 1100px) {
+  .product-grid { grid-template-columns: repeat(3, 1fr); }
+  .category-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 900px) {
+  .navbar { padding: 0 20px; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .hero-inner { grid-template-columns: 1fr; padding: 48px 20px; }
+  .hero-side { display: none; }
+  .wholesale-inner { grid-template-columns: 1fr; }
+  .ws-metrics { grid-template-columns: repeat(4, 1fr); }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .shop-toolbar { padding: 12px 20px; }
+  .moq-banner { margin: 0 20px; }
+}
+@media (max-width: 700px) {
+  .category-section { padding: 16px 16px; }
+  .category-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .cat-tile { aspect-ratio: 3/4; }
+  .cat-tile-name { font-size: 14px; }
+  .products-section { padding: 24px 16px 48px; }
+  .product-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .product-name { font-size: 15px; }
+  .wholesale-section { padding: 40px 20px; }
+  .ws-title { font-size: 32px; }
+  .ws-metrics { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .footer-inner { grid-template-columns: 1fr; gap: 28px; }
+  .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+  .toggle-right { display: none; }
+  .user-toggle-bar .toggle-label { display: none; }
+  .hero { min-height: auto; }
+  .hero-title { font-size: 32px; }
+  .hero-inner { padding: 40px 20px; }
+  .promo-ticker { height: 28px; }
+  .navbar { top: 40px; }
+}
+@media (max-width: 400px) {
+  .category-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .cat-tile-name { font-size: 12px; }
+}
+
+/* ════════════════════════════════════
+   INTRO ANIMATION
+════════════════════════════════════ */
+#divino-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #1A1714;
+  /* CSS-only hard failsafe: always exits after 3.5s even if JS fails */
+  animation: introAutoExit 0.5s ease 3s forwards;
+}
+#divino-intro.intro-hidden {
+  display: none !important;
+}
+@keyframes introAutoExit {
+  to { opacity: 0; pointer-events: none; visibility: hidden; }
+}
+.intro-shimmer {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 55%, rgba(201,168,76,0.09) 0%, transparent 65%);
+  animation: introShimmerIn 1.8s ease forwards;
+}
+@keyframes introShimmerIn {
+  0% { opacity: 0; }
+  40% { opacity: 1; }
+  100% { opacity: 0.5; }
+}
+.intro-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  animation: introContentAnim 1.7s cubic-bezier(0.22,1,0.36,1) forwards;
+  opacity: 0;
+}
+@keyframes introContentAnim {
+  0%   { opacity: 0; transform: translateY(10px) scale(0.95); }
+  25%  { opacity: 1; transform: translateY(0) scale(1); }
+  80%  { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-6px) scale(1.02); }
+}
+.intro-mark {
+  width: 52px;
+  height: 52px;
+  border: 1.5px solid rgba(201,168,76,0.4);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(201,168,76,0.08);
+}
+.intro-name {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(28px, 6vw, 44px);
+  font-weight: 600;
+  color: #FFFFFF;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+.intro-line {
+  width: 44px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #C9A84C, transparent);
+}
+.intro-slogan {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 11px;
+  color: rgba(201,168,76,0.7);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.intro-skip {
+  position: absolute;
+  bottom: 28px;
+  right: 28px;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.28);
+  padding: 7px 14px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  cursor: pointer;
+  background: none;
+  transition: color 0.2s, border-color 0.2s;
+  animation: introSkipIn 0.5s 0.6s ease forwards;
+  opacity: 0;
+}
+@keyframes introSkipIn { to { opacity: 1; } }
+.intro-skip:hover { color: rgba(255,255,255,0.6); border-color: rgba(255,255,255,0.25); }
+
+/* fast-reload version */
+#divino-intro.intro-fast .intro-content {
+  animation: introFastAnim 0.4s ease forwards;
+}
+@keyframes introFastAnim {
+  0%   { opacity: 0; transform: scale(0.97); }
+  50%  { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.01); }
+}
+#divino-intro.intro-fast {
+  animation: introAutoExit 0.4s ease 0.42s forwards;
+}
+</style>
+</head>
+<body class="mode-retail">
+
+<!-- ════════════════════ INTRO ANIMATION ════════════════════ -->
+<div id="divino-intro" role="dialog" aria-modal="true" aria-label="Welcome to Divino Studios">
+  <div class="intro-shimmer"></div>
+  <div class="intro-content">
+    <div class="intro-mark">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5">
+        <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+      </svg>
+    </div>
+    <div class="intro-name">Divino Studios</div>
+    <div class="intro-line"></div>
+    <div class="intro-slogan">Luxury at its Peak</div>
+  </div>
+  <button class="intro-skip" id="introSkip">Skip</button>
+</div>
+
+
+<div class="user-toggle-bar">
+  <span class="toggle-label">Shopping as</span>
+  <div class="toggle-pills">
+    <div class="toggle-pill active" id="toggleRetail" onclick="setMode('retail')">Retail</div>
+    <div class="toggle-pill" id="toggleWholesale" onclick="setMode('wholesale')">Wholesale</div>
+  </div>
+  <div class="toggle-right">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    Lahore, Pakistan
+  </div>
+</div>
+
+<!-- ════════════════════ PROMO BAR ════════════════════ -->
+<div class="promo-ticker">
+  <div class="ticker-track">
+    <span>✦ Premium Unstitched Fabrics ✦ Silk · Chiffon · Organza · Jacquard · Velvet · Grip ✦ Free Consultation via WhatsApp ✦ New Arrivals Weekly ✦ Bulk Orders Welcome ✦ Lahore, Pakistan</span>
+    <span>✦ Premium Unstitched Fabrics ✦ Silk · Chiffon · Organza · Jacquard · Velvet · Grip ✦ Free Consultation via WhatsApp ✦ New Arrivals Weekly ✦ Bulk Orders Welcome ✦ Lahore, Pakistan</span>
+  </div>
+</div>
+
+<!-- ════════════════════ NAVBAR ════════════════════ -->
+<nav class="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+    </div>
+    <div class="nav-logo-text">
+      <span class="brand">Divino Studios</span>
+      <span class="tagline">Where Elegance Meets Fabric</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#categories" class="active">Shop</a></li>
+    <li><a href="#silk-section">Silk</a></li>
+    <li><a href="#chiffon-section">Chiffon</a></li>
+    <li><a href="#velvet-section">Velvet</a></li>
+    <li><a href="#new-arrivals">New Arrivals <span class="badge-new">NEW</span></a></li>
+    <li><a href="#sale">Sale</a></li>
+    <li class="wholesale-only"><a href="#wholesale">Wholesale</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="https://wa.me/923001234567" target="_blank" class="nav-wa-btn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.549 4.107 1.51 5.84L.057 23.571a.5.5 0 00.613.613l5.732-1.454A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.804 9.804 0 01-5.003-1.372l-.36-.213-3.732.948.962-3.619-.234-.372A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182c5.43 0 9.818 4.388 9.818 9.818 0 5.43-4.388 9.818-9.818 9.818z"/></svg>
+      WhatsApp
+    </a>
+    <a href="#" class="nav-icon-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </a>
+    <a href="#" class="nav-icon-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <span class="nav-cart-count" id="cartCount">3</span>
+    </a>
+    <button class="hamburger" id="hamburger" onclick="openMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ════════════════════ CATEGORY GRID (above hero) ════════════════════ -->
+<section class="category-section" id="categories">
+  <div class="category-section-inner">
+    <div class="cat-section-header">
+      <h2>Shop by Fabric</h2>
+      <a href="#">View All →</a>
+    </div>
+    <div class="category-grid">
+      <a href="#silk-section" class="cat-tile active" data-cat="silk">
+        <img class="cat-tile-bg" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80&fit=crop" alt="Raw Silk Fabric">
+        <div class="cat-tile-overlay"></div>
+        <div class="cat-tile-label">
+          <div class="cat-tile-name">Raw Silk Fabric</div>
+          <div class="cat-tile-count">Luxury Collection</div>
+        </div>
+      </a>
+      <a href="#chiffon-section" class="cat-tile" data-cat="chiffon">
+        <img class="cat-tile-bg" src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=400&q=80&fit=crop" alt="Chiffon Fabric">
+        <div class="cat-tile-overlay"></div>
+        <div class="cat-tile-label">
+          <div class="cat-tile-name">Chiffon Fabric</div>
+          <div class="cat-tile-count">36 fabrics</div>
+        </div>
+      </a>
+      <a href="#organza-section" class="cat-tile" data-cat="organza">
+        <img class="cat-tile-bg" src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=400&q=80&fit=crop" alt="Organza">
+        <div class="cat-tile-overlay"></div>
+        <div class="cat-tile-label">
+          <div class="cat-tile-name">Organza</div>
+          <div class="cat-tile-count">24 fabrics</div>
+        </div>
+      </a>
+      <a href="#jacquard-section" class="cat-tile" data-cat="jacquard">
+        <img class="cat-tile-bg" src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=400&q=80&fit=crop" alt="Jacquard Fabric">
+        <div class="cat-tile-overlay"></div>
+        <div class="cat-tile-label">
+          <div class="cat-tile-name">Jacquard Fabric</div>
+          <div class="cat-tile-count">Fancy / Kota</div>
+        </div>
+      </a>
+      <a href="#velvet-section" class="cat-tile" data-cat="velvet">
+        <img class="cat-tile-bg" src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=400&q=80&fit=crop" alt="Velvet Fabric">
+        <div class="cat-tile-overlay"></div>
+        <div class="cat-tile-label">
+          <div class="cat-tile-name">Velvet Fabric</div>
+          <div class="cat-tile-count">Premium Collection</div>
+        </div>
+      </a>
+      <a href="#grip-section" class="cat-tile" data-cat="grip">
+        <img class="cat-tile-bg" src="https://images.unsplash.com/photo-1620574387735-3624d75b2dbc?w=400&q=80&fit=crop" alt="Grip">
+        <div class="cat-tile-overlay"></div>
+        <div class="cat-tile-label">
+          <div class="cat-tile-name">Grip</div>
+          <div class="cat-tile-count">14 fabrics</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<section class="hero">
+  <img class="hero-bg-img" src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=1600&q=90&fit=crop" alt="">
+  <div class="hero-wash"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <!-- Wholesale-only badge -->
+      <div class="hero-wholesale-badge wholesale-only">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+        Wholesale Portal — MOQ from 5 metres
+      </div>
+      <p class="hero-eyebrow">Premium Unstitched Fabrics</p>
+      <h1 class="hero-title">
+        Crafted for the<br>
+        <em>Men & Women</em><br>
+        Who Define Style
+      </h1>
+      <p class="hero-sub retail-only">Silk. Velvet. Lawn. Linen. Over 500 premium fabrics, curated for those who dress with intention.</p>
+      <p class="hero-sub wholesale-only">Bulk-grade premium textiles with competitive MOQ pricing. Trusted by 200+ boutiques across Pakistan.</p>
+      <div class="hero-btns">
+        <a href="#featured" class="btn-gold">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          Explore Collections
+        </a>
+        <a href="https://wa.me/923001234567" target="_blank" class="btn-outline-white">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.549 4.107 1.51 5.84L.057 23.571a.5.5 0 00.613.613l5.732-1.454A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.804 9.804 0 01-5.003-1.372l-.36-.213-3.732.948.962-3.619-.234-.372A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182c5.43 0 9.818 4.388 9.818 9.818 0 5.43-4.388 9.818-9.818 9.818z"/></svg>
+          Consult on WhatsApp
+        </a>
+      </div>
+      <div class="hero-trust">
+        <span class="hero-trust-item">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Premium Quality
+        </span>
+        <span class="hero-trust-dot">✦</span>
+        <span class="hero-trust-item">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Lahore, Pakistan
+        </span>
+        <span class="hero-trust-dot">✦</span>
+        <span class="hero-trust-item wholesale-only">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/></svg>
+          MOQ: 5 metres
+        </span>
+        <span class="hero-trust-item retail-only">500+ Fabrics</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"><div class="gold-divider-line"></div><div class="gold-divider-diamond"></div><div class="gold-divider-line"></div></div>
+
+<!-- ════════════════════ SHOP TOOLBAR ════════════════════ -->
+<div class="shop-toolbar">
+  <div class="shop-toolbar-left">
+    <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
+    <button class="filter-btn" onclick="filterProducts('silk', this)">Silk</button>
+    <button class="filter-btn" onclick="filterProducts('chiffon', this)">Chiffon</button>
+    <button class="filter-btn" onclick="filterProducts('organza', this)">Organza</button>
+    <button class="filter-btn" onclick="filterProducts('jacquard', this)">Jacquard</button>
+    <button class="filter-btn" onclick="filterProducts('velvet', this)">Velvet</button>
+    <button class="filter-btn" onclick="filterProducts('grip', this)">Grip</button>
+  </div>
+  <div class="shop-toolbar-right">
+    <span class="result-count" id="resultCount">Showing 8 products</span>
+    <select class="sort-select">
+      <option>Sort: Newest</option>
+      <option>Price: Low to High</option>
+      <option>Price: High to Low</option>
+      <option>Most Popular</option>
+    </select>
+  </div>
+</div>
+
+<!-- Wholesale MOQ Banner -->
+<div class="moq-banner wholesale-only" style="margin-top:16px;">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+  <strong>Wholesale pricing active.</strong>&nbsp; Prices shown are per-metre bulk rates. MOQ displayed on each product. Contact us for custom cuts.
+</div>
+
+<!-- ════════════════════ FEATURED PRODUCTS ════════════════════ -->
+<div class="products-section" id="featured">
+  <div class="products-heading">
+    <h2>Featured Fabrics</h2>
+    <a href="#" class="view-all">View All →</a>
+  </div>
+  <div class="product-grid" id="productGrid">
+
+    <!-- CARD 1 — SILK -->
+    <div class="product-card" data-cat="silk">
+      <div class="product-card-img">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=80&fit=crop" alt="Royal Mulberry Silk">
+        <div class="product-badge badge-new">New</div>
+        <div class="moq-badge wholesale-only">Min 5m</div>
+      </div>
+      <div class="product-card-body">
+        <div class="product-cat-chip">Silk</div>
+        <div class="product-name">Royal Mulberry Silk</div>
+        <div class="product-price-row retail-only">
+          <span class="price-retail">Rs. 4,800</span>
+          <span class="price-label">/metre</span>
+        </div>
+        <div class="product-price-row wholesale-only">
+          <span class="price-wholesale">Rs. 3,600</span>
+          <span class="price-label">/metre · bulk</span>
+        </div>
+        <div class="product-moq-line wholesale-only">Min. order: 5 metres</div>
+        <div class="product-tags">
+          <span class="product-tag">Bridal</span>
+          <span class="product-tag">Imported</span>
+          <span class="product-tag">Formal</span>
+        </div>
+      </div>
+      <div class="product-card-footer">
+        <button class="btn-atc">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          Add to Cart
+        </button>
+        <a href="https://wa.me/923001234567?text=Hi, I'm interested in Royal Mulberry Silk" target="_blank" class="btn-wa-quick">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.549 4.107 1.51 5.84L.057 23.571a.5.5 0 00.613.613l5.732-1.454A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.804 9.804 0 01-5.003-1.372l-.36-.213-3.732.948.962-3.619-.234-.372A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182c5.43 0 9.818 4.388 9.818 9.818 0 5.43-4.388 9.818-9.818 9.818z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- CARD 2 — CHIFFON -->
+    <div class="product-card" data-cat="chiffon">
+      <div class="product-card-img">
+        <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=500&q=80&fit=crop" alt="French Chiffon Pearl">
+        <div class="product-badge badge-sale">Sale</div>
+        <div class="moq-badge wholesale-only">Min 10m</div>
+      </div>
+      <div class="product-card-body">
+        <div class="product-cat-chip">Chiffon</div>
+        <div class="product-name">French Chiffon Pearl</div>
+        <div class="product-price-row retail-only">
+          <span class="price-retail">Rs. 2,200</span>
+          <span class="price-old">Rs. 2,800</span>
+        </div>
+        <div class="product-price-row wholesale-only">
+          <span class="price-wholesale">Rs. 1,600</span>
+          <span class="price-label">/metre · bulk</span>
+        </div>
+        <div class="product-moq-line wholesale-only">Min. order: 10 metres</div>
+        <div class="product-tags">
+          <span class="product-tag">Casual</span>
+          <span class="product-tag">Lightweight</span>
+        </div>
+      </div>
+      <div class="product-card-footer">
+        <button class="btn-atc">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          Add to Cart
+        </button>
+        <a href="https://wa.me/923001234567?text=Hi, I'm interested in French Chiffon Pearl" target="_blank" class="btn-wa-quick">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.549 4.107 1.51 5.84L.057 23.571a.5.5 0 00.613.613l5.732-1.454A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.804 9.804 0 01-5.003-1.372l-.36-.213-3.732.948.962-3.619-.234-.372A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182c5.43 0 9.818 4.388 9.818 9.818 0 5.43-4.388 9.818-9.818 9.818z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- CARD 3 — VELVET -->
+    <div class="product-card" data-cat="velvet">
+      <div class="product-card-img">
+        <img src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=500&q=80&fit=crop" alt="Empress Velvet Deep Maroon">
+        <div class="product-badge badge-hot">Hot</div>
+        <div class="moq-badge wholesale-only">Min 5m</div>
+      </div>
+      <div class="product-card-body">
+        <div class="product-cat-chip">Velvet</div>
+        <div class="product-name">Empress Velvet Deep Maroon</div>
+        <div class="product-price-row retail-only">
+          <span class="price-retail">Rs. 3,500</span>
+          <span class="price-label">/metre</span>
+        </div>
+        <div class="product-price-row wholesale-only">
+          <span class="price-wholesale">Rs. 2,600</span>
+          <span class="price-label">/metre · bulk</span>
+        </div>
+        <div class="product-moq-line wholesale-only">Min. order: 5 metres</div>
+        <div class="product-tags">
+          <span class="product-tag">Bridal</span>
+          <span class="product-tag">Winter</span>
+          <span class="product-tag">Formal</span>
+        </div>
+      </div>
+      <div class="product-card-footer">
+        <button class="btn-atc">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          Add to Cart
+        </button>
+        <a href="https://wa.me/923001234567?text=Hi, I'm interested in Empress Velvet" target="_blank" class="btn-wa-quick">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.549 4.107 1.51 5.84L.057 23.571a.5.5 0 00.613.613l5.732-1.454A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.804 9.804 0 01-5.003-1.372l-.36-.213-3.732.948.962-3.619-.234-.372A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182c5.43 0 9.818 4.388 9.818 9.818 0 5.43-4.388 9.818-9.818 9.818z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- CARD 4 — ORGANZA -->
+    <div class="product-card" data-cat="organza">
+      <div class="product-card-img">
+        <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=500&q=80&fit=crop" alt="Crystal Organza Ivory">
+        <div class="moq-badge wholesale-only">Min 8m</div>
+      </div>
+      <div class="product-card-body">
+        <div class="product-cat-chip">Organza</div>
+        <div class="product-name">Crystal Organza Ivory</div>
+        <div class="product-price-row retail-only">
+          <span class="price-retail">Rs. 1,800</span>
+          <span class="price-label">/metre</span>
+        </div>
+        <div class="product-price-row wholesale-only">
+          <span class="price-wholesale">Rs. 1,300</span>
+          <span class="price-label">/metre · bulk</span>
+        </div>
+        <div class="product-moq-line wholesale-only">Min. order: 8 metres</div>
+        <div class="product-tags">
+          <span class="product-tag">Bridal</span>
+          <span class="product-tag">Sheer</span>
+        </div>
+      </div>
+      <div class="product-card-footer">
+        <button class="btn-atc">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          Add to Cart
+        </button>
+        <a href="https://wa.me/923001234567" target="_blank" class="btn-wa-quick">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.549 4.107 1.51 5.84L.057 23.571a.5.5 0 00.613.613l5.732-1.454A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.804 9.804 0 01-5.003-1.372l-.36-.213-3.732.948.962-3.619-.234-.372A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182c5.43 0 9.818 4.388 9.818 9.818 0 5.43-4.388 9.818-9.818 9.818z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- CARD 5 — JACQUARD -->
+    <div class="product-card" data-cat="jacquard">
+      <div class="product-card-img">
+        <img src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=500&q=80&fit=crop" alt="Floral Jacquard Gold">
+        <div class="product-badge badge-new">New</div>
+        <div class="moq-badge wholesale-only">Min 6m</div>
+      </div>
+      <div class="product-card-body">
+        <div class="product-cat-chip">Jacquard</div>
+        <div class="product-name">Floral Jacquard Gold</div>
+        <div class="product-price-row retail-only">
+          <span class="price-retail">Rs. 3,200</span>
+          <span class="price-label">/metre</span>
+        </div>
+        <div class="product-price-row wholesale-only">
+          <span class="price-wholesale">Rs. 2,400</span>
+          <span class="price-label">/metre · bulk</span>
+        </div>
+        <div class="product-moq-line wholesale-only">Min. order: 6 metres</div>
+        <div class="product-tags">
+          <span class="product-tag">Formal</span>
+          <span class="product-tag">Embroidered</span>
+        </div>
+      </div>
+      <div class="product-card-footer">
+        <button class="btn-atc">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          Add to Cart
+        </button>
+        <a href="https://wa.me/923001234567" target="_blank" class="btn-wa-quick">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.549 4.107 1.51 5.84L.057 23.571a.5.5 0 00.613.613l5.732-1.454A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.804 9.804 0 01-5.003-1.372l-.36-.213-3.732.948.962-3.619-.234-.372A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182c5.43 0 9.818 4.388 9.818 9.818 0 5.43-4.388 9.818-9.818 9.818z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- CARD 6 — SILK -->
+    <div class="product-card" data-cat="silk">
+      <div class="product-card-img">
+        <img src="https://images.unsplash.com/photo-1620574387735-3624d75b2dbc?w=500&q=80&fit=crop" alt="Pure Silk Charmeuse">
+        <div class="product-badge badge-hot">Hot</div>
+        <div class="moq-badge wholesale-only">Min 5m</div>
+      </div>
+      <div class="product-card-body">
+        <div class="product-cat-chip">Silk</div>
+        <div class="product-name">Pure Silk Charmeuse Blush</div>
+        <div class="product-price-row retail-only">
+          <span class="price-retail">Rs. 5,200</span>
+          <span class="price-label">/metre</span>
+        </div>
+        <div class="product-price-row wholesale-only">
+          <span class="price-wholesale">Rs. 3,900</span>
+          <span class="price-label">/metre · bulk</span>
+        </div>
+        <div class="product-moq-line wholesale-only">Min. order: 5 metres</div>
+        <div class="product-tags">
+          <span class="product-tag">Imported</span>
+          <span class="product-tag">Bridal</span>
+        </div>
+      </div>
+      <div class="product-card-footer">
+        <button class="btn-atc">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          Add to Cart
+        </button>
+        <a href="https://wa.me/923001234567" target="_blank" class="btn-wa-quick">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.549 4.107 1.51 5.84L.057 23.571a.5.5 0 00.613.613l5.732-1.454A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.804 9.804 0 01-5.003-1.372l-.36-.213-3.732.948.962-3.619-.234-.372A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182c5.43 0 9.818 4.388 9.818 9.818 0 5.43-4.388 9.818-9.818 9.818z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- CARD 7 — GRIP -->
+    <div class="product-card" data-cat="grip">
+      <div class="product-card-img">
+        <img src="https://images.unsplash.com/photo-1537832816519-689ad163238b?w=500&q=80&fit=crop" alt="Grip Fabric Navy">
+        <div class="moq-badge wholesale-only">Min 12m</div>
+      </div>
+      <div class="product-card-body">
+        <div class="product-cat-chip">Grip</div>
+        <div class="product-name">Premium Grip Navy Blue</div>
+        <div class="product-price-row retail-only">
+          <span class="price-retail">Rs. 1,400</span>
+          <span class="price-label">/metre</span>
+        </div>
+        <div class="product-price-row wholesale-only">
+          <span class="price-wholesale">Rs. 980</span>
+          <span class="price-label">/metre · bulk</span>
+        </div>
+        <div class="product-moq-line wholesale-only">Min. order: 12 metres</div>
+        <div class="product-tags">
+          <span class="product-tag">Casual</span>
+          <span class="product-tag">Everyday</span>
+        </div>
+      </div>
+      <div class="product-card-footer">
+        <button class="btn-atc">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          Add to Cart
+        </button>
+        <a href="https://wa.me/923001234567" target="_blank" class="btn-wa-quick">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.549 4.107 1.51 5.84L.057 23.571a.5.5 0 00.613.613l5.732-1.454A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.804 9.804 0 01-5.003-1.372l-.36-.213-3.732.948.962-3.619-.234-.372A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182c5.43 0 9.818 4.388 9.818 9.818 0 5.43-4.388 9.818-9.818 9.818z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- CARD 8 — CHIFFON -->
+    <div class="product-card" data-cat="chiffon">
+      <div class="product-card-img">
+        <img src="https://images.unsplash.com/photo-1585914641050-fa9883c4e21c?w=500&q=80&fit=crop" alt="Georgette Chiffon Emerald">
+        <div class="product-badge badge-new">New</div>
+        <div class="moq-badge wholesale-only">Min 10m</div>
+      </div>
+      <div class="product-card-body">
+        <div class="product-cat-chip">Chiffon</div>
+        <div class="product-name">Georgette Chiffon Emerald</div>
+        <div class="product-price-row retail-only">
+          <span class="price-retail">Rs. 2,600</span>
+          <span class="price-label">/metre</span>
+        </div>
+        <div class="product-price-row wholesale-only">
+          <span class="price-wholesale">Rs. 1,950</span>
+          <span class="price-label">/metre · bulk</span>
+        </div>
+        <div class="product-moq-line wholesale-only">Min. order: 10 metres</div>
+        <div class="product-tags">
+          <span class="product-tag">Party</span>
+          <span class="product-tag">Rich Colour</span>
+        </div>
+      </div>
+      <div class="product-card-footer">
+        <button class="btn-atc">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          Add to Cart
+        </button>
+        <a href="https://wa.me/923001234567" target="_blank" class="btn-wa-quick">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.549 4.107 1.51 5.84L.057 23.571a.5.5 0 00.613.613l5.732-1.454A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.804 9.804 0 01-5.003-1.372l-.36-.213-3.732.948.962-3.619-.234-.372A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182c5.43 0 9.818 4.388 9.818 9.818 0 5.43-4.388 9.818-9.818 9.818z"/></svg>
+        </a>
+      </div>
+    </div>
+
+  </div><!-- /product-grid -->
+</div>
+
+<div class="gold-divider"><div class="gold-divider-line"></div><div class="gold-divider-diamond"></div><div class="gold-divider-line"></div></div>
+
+<!-- ════════════════════ WHOLESALE SECTION ════════════════════ -->
+<section class="wholesale-section" id="wholesale">
+  <div class="wholesale-inner">
+    <div>
+      <div class="ws-badge"><span class="ws-badge-dot"></span> For Boutique Owners</div>
+      <h2 class="ws-title">Wholesale <em>Pricing</em><br>Built for Boutiques</h2>
+      <p class="ws-body">Get exclusive bulk rates, priority access to new arrivals, and dedicated WhatsApp support. Trusted by 200+ boutiques across Pakistan.</p>
+      <div class="ws-features">
+        <div class="ws-feature">
+          <div class="ws-feature-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+          </div>
+          <div><strong>Bulk Pricing</strong>Up to 30% off retail rates on confirmed orders</div>
+        </div>
+        <div class="ws-feature">
+          <div class="ws-feature-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div><strong>Low MOQ</strong>Minimum 5 metres per fabric type</div>
+        </div>
+        <div class="ws-feature">
+          <div class="ws-feature-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          </div>
+          <div><strong>Dedicated Support</strong>Priority WhatsApp line for wholesale clients</div>
+        </div>
+        <div class="ws-feature">
+          <div class="ws-feature-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h11a2 2 0 012 2v3"/><rect x="9" y="11" width="14" height="10" rx="2"/><circle cx="12" cy="16" r="1"/></svg>
+          </div>
+          <div><strong>Early Access</strong>New stock previews before public listing</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="https://wa.me/923001234567?text=Hi, I want to enquire about wholesale pricing" target="_blank" class="btn-gold">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.549 4.107 1.51 5.84L.057 23.571a.5.5 0 00.613.613l5.732-1.454A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.804 9.804 0 01-5.003-1.372l-.36-.213-3.732.948.962-3.619-.234-.372A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182c5.43 0 9.818 4.388 9.818 9.818 0 5.43-4.388 9.818-9.818 9.818z"/></svg>
+          Apply via WhatsApp
+        </a>
+        <button onclick="setMode('wholesale')" class="btn-outline-white">View Wholesale Prices</button>
+      </div>
+    </div>
+    <div class="ws-metrics">
+      <div>
+        <div class="ws-metric-value">200+</div>
+        <div class="ws-metric-label">Boutique clients</div>
+      </div>
+      <div>
+        <div class="ws-metric-value">500+</div>
+        <div class="ws-metric-label">Fabric SKUs</div>
+      </div>
+      <div class="ws-metric-divider"></div>
+      <div>
+        <div class="ws-metric-value">5m</div>
+        <div class="ws-metric-label">Minimum order</div>
+      </div>
+      <div>
+        <div class="ws-metric-value">30%</div>
+        <div class="ws-metric-label">Max bulk saving</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="brand-name">Divino Studios</div>
+      <p>Premium unstitched fabrics — silk, chiffon, organza, jacquard, velvet & grip. Serving boutiques and individuals across Pakistan.</p>
+      <a href="https://wa.me/923001234567" target="_blank" class="footer-wa-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.549 4.107 1.51 5.84L.057 23.571a.5.5 0 00.613.613l5.732-1.454A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.804 9.804 0 01-5.003-1.372l-.36-.213-3.732.948.962-3.619-.234-.372A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182c5.43 0 9.818 4.388 9.818 9.818 0 5.43-4.388 9.818-9.818 9.818z"/></svg>
+        Chat on WhatsApp
+      </a>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#">Silk</a></li>
+        <li><a href="#">Chiffon</a></li>
+        <li><a href="#">Organza</a></li>
+        <li><a href="#">Jacquard</a></li>
+        <li><a href="#">Velvet</a></li>
+        <li><a href="#">Grip</a></li>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Sale</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Account</h4>
+      <ul>
+        <li><a href="#">My Account</a></li>
+        <li><a href="#">Orders</a></li>
+        <li><a href="#">Cart</a></li>
+        <li><a href="#">Checkout</a></li>
+        <li><a href="#wholesale">Wholesale</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Return Policy</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Lahore, Pakistan</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Divino Studios. All rights reserved.</span>
+    <span style="color:rgba(255,255,255,0.25);">Built in Lahore 🇵🇰</span>
+  </div>
+</footer>
+
+<!-- ════════════════════ MOBILE MENU ════════════════════ -->
+<div class="mobile-overlay" id="mobileOverlay" onclick="closeMenu()"></div>
+<div class="mobile-menu-drawer" id="mobileMenu">
+  <div class="mobile-menu-header">
+    <span style="font-family:var(--font-display);font-size:18px;font-weight:600;color:var(--ink);">Divino Studios</span>
+    <button class="mobile-menu-close" onclick="closeMenu()">✕</button>
+  </div>
+  <div class="mobile-menu-body">
+    <div class="mobile-toggle-pills">
+      <div class="mobile-toggle-pill active" id="mobileRetailPill" onclick="setMode('retail')">Retail</div>
+      <div class="mobile-toggle-pill" id="mobileWholesalePill" onclick="setMode('wholesale')">Wholesale</div>
+    </div>
+    <div class="mobile-nav-section">
+      <div class="mobile-nav-section-title">Shop by Fabric</div>
+      <div class="mobile-cat-grid">
+        <a href="#silk-section" class="mobile-cat-btn" onclick="closeMenu()">Silk</a>
+        <a href="#chiffon-section" class="mobile-cat-btn" onclick="closeMenu()">Chiffon</a>
+        <a href="#organza-section" class="mobile-cat-btn" onclick="closeMenu()">Organza</a>
+        <a href="#jacquard-section" class="mobile-cat-btn" onclick="closeMenu()">Jacquard</a>
+        <a href="#velvet-section" class="mobile-cat-btn" onclick="closeMenu()">Velvet</a>
+        <a href="#grip-section" class="mobile-cat-btn" onclick="closeMenu()">Grip</a>
+      </div>
+    </div>
+    <div class="mobile-nav-section">
+      <div class="mobile-nav-section-title">Navigation</div>
+      <div class="mobile-nav-links">
+        <a href="#new-arrivals" class="mobile-nav-link" onclick="closeMenu()">New Arrivals <span style="font-size:10px;background:var(--gold);color:var(--ink);padding:2px 6px;border-radius:3px;font-weight:600;">NEW</span></a>
+        <a href="#sale" class="mobile-nav-link" onclick="closeMenu()">Sale</a>
+        <a href="#wholesale" class="mobile-nav-link" onclick="closeMenu()">Wholesale Info</a>
+        <a href="#" class="mobile-nav-link" onclick="closeMenu()">My Account</a>
+        <a href="#" class="mobile-nav-link" onclick="closeMenu()">About Us</a>
+        <a href="#" class="mobile-nav-link" onclick="closeMenu()">Return Policy</a>
+      </div>
+    </div>
+    <a href="https://wa.me/923001234567" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:500;color:white;background:#25D366;padding:14px;border-radius:4px;margin-top:8px;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.549 4.107 1.51 5.84L.057 23.571a.5.5 0 00.613.613l5.732-1.454A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.804 9.804 0 01-5.003-1.372l-.36-.213-3.732.948.962-3.619-.234-.372A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182c5.43 0 9.818 4.388 9.818 9.818 0 5.43-4.388 9.818-9.818 9.818z"/></svg>
+      Contact via WhatsApp
+    </a>
+  </div>
+</div>
+
+<script>
+/* ── INTRO ANIMATION — bulletproof logic ── */
+(function() {
+  var KEY = 'divino_intro_seen';
+  var dismissed = false;
+  var hardTimer;
+
+  function dismiss() {
+    if (dismissed) return;
+    dismissed = true;
+    clearTimeout(hardTimer);
+    var el = document.getElementById('divino-intro');
+    if (!el) return;
+    el.style.transition = 'opacity 0.35s ease';
+    el.style.opacity = '0';
+    el.style.pointerEvents = 'none';
+    setTimeout(function() { el.classList.add('intro-hidden'); }, 360);
+    try { sessionStorage.setItem(KEY, '1'); } catch(e) {}
+  }
+
+  function init() {
+    var el = document.getElementById('divino-intro');
+    if (!el) return;
+
+    var seen = false;
+    try { seen = !!sessionStorage.getItem(KEY); } catch(e) {}
+
+    var isReload = false;
+    try {
+      isReload = (window.performance && window.performance.navigation && window.performance.navigation.type === 1)
+        || (performance.getEntriesByType && performance.getEntriesByType('navigation')[0] && performance.getEntriesByType('navigation')[0].type === 'reload');
+    } catch(e) {}
+
+    var skip = document.getElementById('introSkip');
+    if (skip) skip.addEventListener('click', dismiss);
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape') dismiss(); });
+
+    // Hard failsafe fires no matter what
+    hardTimer = setTimeout(dismiss, 3000);
+
+    if (seen || isReload) {
+      el.classList.add('intro-fast');
+      setTimeout(dismiss, 430);
+    } else {
+      try { sessionStorage.setItem(KEY, '1'); } catch(e) {}
+      setTimeout(dismiss, 2000);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+/* ── ORIGINAL SITE JS (unchanged) ── */
+function setMode(mode) {
+  document.body.className = 'mode-' + mode;
+  document.getElementById('toggleRetail').classList.toggle('active', mode === 'retail');
+  document.getElementById('toggleWholesale').classList.toggle('active', mode === 'wholesale');
+  if (document.getElementById('mobileRetailPill')) {
+    document.getElementById('mobileRetailPill').classList.toggle('active', mode === 'retail');
+    document.getElementById('mobileWholesalePill').classList.toggle('active', mode === 'wholesale');
+  }
+  localStorage.setItem('divino_mode', mode);
+}
+function openMenu() {
+  document.getElementById('mobileOverlay').classList.add('open');
+  document.getElementById('mobileMenu').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeMenu() {
+  document.getElementById('mobileOverlay').classList.remove('open');
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function filterProducts(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const cards = document.querySelectorAll('.product-card');
+  let count = 0;
+  cards.forEach(card => {
+    const show = cat === 'all' || card.dataset.cat === cat;
+    card.style.display = show ? '' : 'none';
+    if (show) count++;
+  });
+  document.getElementById('resultCount').textContent = 'Showing ' + count + ' product' + (count !== 1 ? 's' : '');
+}
+document.querySelectorAll('.btn-atc').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const orig = this.innerHTML;
+    this.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Added!';
+    this.style.background = 'var(--gold)';
+    const countEl = document.getElementById('cartCount');
+    countEl.textContent = parseInt(countEl.textContent) + 1;
+    setTimeout(() => { this.innerHTML = orig; this.style.background = ''; }, 2000);
+  });
+});
+const saved = localStorage.getItem('divino_mode');
+if (saved) setMode(saved);
+</script>
+</body>
+</html>
